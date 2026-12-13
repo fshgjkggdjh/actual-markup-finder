@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="See the actual interest rate behind monthly installment plans in Pakistan.">
+  <title>Actual Markup Finder</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Actual Markup Finder home">
+      <span class="brand-mark">%</span>
+      <span>Actual Markup Finder</span>
+    </a>
+    <a class="source-link" href="https://github.com/fshgjkggdjh/actual-markup-finder">View project source <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">INSTALLMENT PLAN CALCULATOR</p>
+      <h1>What is the <span>real cost</span> of your installments?</h1>
+      <p>Enter the plan details to uncover its monthly and annual interest rates. Compare methods, see how they converge, and make a more informed choice.</p>
+    </section>
+
+    <section class="workspace" aria-label="Calculator">
+      <div class="panel input-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">YOUR PLAN</p>
+            <h2>Plan details</h2>
+          </div>
+          <button class="text-button" id="example-button" type="button">Load example</button>
+        </div>
+        <form id="plan-form">
+          <label>Cash price <span class="field-unit">PKR</span>
+            <input id="cash-price" type="number" min="0.01" step="any" value="150000" required>
+          </label>
+          <label>Down payment <span class="field-unit">PKR</span>
+            <input id="down-payment" type="number" min="0" step="any" value="0" required>
+          </label>
+          <div class="field-row">
+            <label>Monthly installment <span class="field-unit">PKR</span>
+              <input id="payment" type="number" min="0.01" step="any" value="14500" required>
+            </label>
+            <label>Duration <span class="field-unit">months</span>
+              <input id="months" type="number" min="1" max="100000" step="1" value="12" required>
+            </label>
+          </div>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <button class="primary-button" type="submit">Calculate actual rate <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="input-note">Rate is calculated on the financed amount (cash price minus down payment).</p>
+      </div>
+
+      <div class="results-column">
+        <section class="panel result-panel" aria-live="polite">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">YOUR RESULT</p>
+              <h2 id="result-heading">Actual interest rate</h2>
+            </div>
+            <span class="status-pill" id="result-status">Ready</span>
+          </div>
+          <div class="rate-cards">
+            <article class="rate-card featured">
+              <span>Monthly rate</span>
+              <strong id="monthly-rate">—</strong>
+              <small>Nominal rate, monthly</small>
+            </article>
+            <article class="rate-card">
+              <span>Nominal yearly</span>
+              <strong id="nominal-rate">—</strong>
+              <small>Monthly rate × 12</small>
+            </article>
+            <article class="rate-card">
+              <span>Effective yearly</span>
+              <strong id="effective-rate">—</strong>
+              <small>Includes monthly compounding</small>
+            </article>
+          </div>
+          <div class="summary-row">
+            <span>Financed amount <strong id="principal-value">—</strong></span>
+            <span>Total paid <strong id="total-paid">—</strong></span>
+            <span>Simple total markup <strong id="simple-markup">—</strong></span>
+          </div>
+          <p class="result-message" id="result-message">Use the example or enter your own installment details.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="panel methods-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">NUMERICAL METHODS</p>
+          <h2>Compare the solvers</h2>
+          <p class="section-description">Each method solves the same present-value equation. Step errors compare consecutive estimates; rate errors use bisection as the reference.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Method</th><th>Status</th><th>Iterations</th><th>Monthly rate</th><th>Absolute error</th><th>Relative error</th></tr></thead>
+          <tbody id="method-summary"><tr><td colspan="6" class="empty-state">Calculate a plan to see the solver comparison.</td></tr></tbody>
+        </table>
+      </div>
+      <details class="iteration-details">
+        <summary>Show iteration tables</summary>
+        <div id="iteration-tables"></div>
+      </details>
+    </section>
+
+    <section class="chart-grid" aria-label="Rate and convergence charts">
+      <article class="panel chart-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">PRESENT VALUE</p><h2>Find the root</h2></div>
+        </div>
+        <p class="chart-caption">The interest rate where the present-value residual crosses zero.</p>
+        <canvas id="function-chart" height="250" aria-label="Graph of present value residual against monthly rate"></canvas>
+      </article>
+      <article class="panel chart-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">CONVERGENCE</p><h2>Rate by iteration</h2></div>
+        </div>
+        <p class="chart-caption">How each solver approaches its estimated monthly rate.</p>
+        <canvas id="convergence-chart" height="250" aria-label="Graph comparing method convergence"></canvas>
+      </article>
+    </section>
+
+    <section class="panel compare-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">SHOP SMARTER</p>
+          <h2>Compare two plans</h2>
+          <p class="section-description">Compare each plan’s effective yearly rate and total amount paid, including any down payment.</p>
+        </div>
+      </div>
+      <div class="compare-grid">
+        <fieldset>
+          <legend>Plan A</legend>
+          <label>Cash price (PKR)<input id="a-price" type="number" min="0.01" step="any" value="150000"></label>
+          <label>Down payment (PKR)<input id="a-down" type="number" min="0" step="any" value="0"></label>
+          <div class="field-row">
+            <label>Monthly installment<input id="a-payment" type="number" min="0.01" step="any" value="14500"></label>
+            <label>Months<input id="a-months" type="number" min="1" step="1" value="12"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Plan B</legend>
+          <label>Cash price (PKR)<input id="b-price" type="number" min="0.01" step="any" value="150000"></label>
+          <label>Down payment (PKR)<input id="b-down" type="number" min="0" step="any" value="20000"></label>
+          <div class="field-row">
+            <label>Monthly installment<input id="b-payment" type="number" min="0.01" step="any" value="12500"></label>
+            <label>Months<input id="b-months" type="number" min="1" step="1" value="12"></label>
+          </div>
+        </fieldset>
+      </div>
+      <p class="compare-error" id="compare-error" role="alert" hidden></p>
+      <button class="secondary-button" id="compare-button" type="button">Compare plans</button>
+      <div class="table-wrap comparison-output" id="comparison-output" hidden>
+        <table>
+          <thead><tr><th>Plan</th><th>Monthly rate</th><th>Effective yearly</th><th>Total paid</th></tr></thead>
+          <tbody id="comparison-table"></tbody>
+        </table>
+        <p class="comparison-verdict" id="comparison-verdict"></p>
+        <canvas id="comparison-chart" height="220" aria-label="Chart comparing rates for two plans"></canvas>
+      </div>
+    </section>
+
+    <section class="panel demo-panel">
+      <div class="demo-copy">
+        <p class="eyebrow">LEARN BY EXAMPLE</p>
+        <h2>When solvers struggle</h2>
+        <p>Root-finding methods depend on good starting points and suitable iteration rules. See a poor Newton starting guess and an over-relaxed fixed-point map fail safely.</p>
+      </div>
+      <button class="secondary-button" id="failure-button" type="button">Run failure demonstration</button>
+      <div class="demo-results" id="demo-results" aria-live="polite" hidden></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Actual Markup Finder <span>·</span> An educational numerical-methods project</p>
+    <p>Estimates assume equal monthly payments and payments at the end of each month. This is not financial advice.</p>
+  </footer>
+</body>
+</html>
