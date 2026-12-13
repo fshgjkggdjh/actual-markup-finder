@@ -124,3 +124,74 @@ footer span { padding: 0 5px; color: #c1c8d3; }
   .compare-grid { grid-template-columns: 1fr; }
   .demo-results { grid-template-columns: 1fr; }
 }
+
+.explanation-panel {
+    margin-top: 22px;
+    padding: 28px;
+}
+
+.explanation-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 22px;
+}
+
+.explanation-card {
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.explanation-card h3 {
+    color: var(--blue-dark);
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.explanation-card p,
+.explanation-card li {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.explanation-card ul,
+.explanation-card ol {
+    padding-left: 20px;
+}
+
+.formula {
+    padding: 14px;
+    margin: 12px 0;
+    background: #f4f6ff;
+    color: var(--blue-dark);
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.project-credit {
+    margin-top: 24px;
+    padding: 20px;
+    text-align: center;
+    background: #f4f6ff;
+    border-radius: 12px;
+}
+
+.project-credit h3 {
+    color: var(--blue-dark);
+}
+
+.project-credit p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media (max-width: 650px) {
+    .explanation-grid {
+        grid-template-columns: 1fr;
+    }
+}
