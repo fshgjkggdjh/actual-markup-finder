@@ -1,4 +1,4 @@
-name: Deploy Actual Markup Finder
+name:  Actual Markup Finder
 
 on:
   push:
